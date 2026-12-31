@@ -215,7 +215,7 @@ As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Ev
 
 ## 🔗 Acesso ao Dashboard
 
-➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/view?r=eyJrIjoiYjY5OTQyNmQtYzQ5OS00ODU1LThkZGYtN2MzZWJhY2Y0OTVjIiwidCI6ImExNDk1MDI5LThjYjAtNGM3YS1hNWVjLWE3OTQ1NTRlODQzMCJ9)**
+➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/view?r=eyJrIjoiMTkxOTU2MDQtNzI0Yi00ZjNkLTgxYmQtMTIyZjdjNTU2MGJlIiwidCI6ImExNDk1MDI5LThjYjAtNGM3YS1hNWVjLWE3OTQ1NTRlODQzMCJ9)**
 
 ---
 
