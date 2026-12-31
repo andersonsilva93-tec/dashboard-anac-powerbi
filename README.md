@@ -248,7 +248,7 @@ Engenheiro Polímata em transição para Data Science, Inteligência Artificial 
 
 ## 📄 Licença
 
-Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo apenas com atribuição e sem uso comercial sem autorização.
+Licença do autor **Anderson Eduardo da Silva**. Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo permitida com atribuição, inclusive para uso comercial.
 
 ---
 
