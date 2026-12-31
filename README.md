@@ -175,6 +175,26 @@ As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Ev
 
 ---
 
+### Evolução e operação
+
+**Objetivo:** séries de passageiros, carga e decolagens ao longo de 2000–2024.
+
+<img src="images/evolucao-operacao.png" width="100%" alt="Página Evolução e operação do dashboard ANAC" />
+
+### Aeroportos e rotas
+
+**Objetivo:** leitura territorial de aeroportos e rotas do transporte aéreo brasileiro.
+
+<img src="images/aeroportos-rotas.png" width="100%" alt="Página Aeroportos e rotas do dashboard ANAC" />
+
+### Qualidade dos dados
+
+**Objetivo:** cobertura, truncamento e regras de qualidade da série ANAC.
+
+<img src="images/qualidade-dados.png" width="100%" alt="Página Qualidade dos dados do dashboard ANAC" />
+
+---
+
 ## 🔍 Principais análises possibilitadas
 
 ✅ Medir a **recuperação pós-pandemia** contra a base de 2019, não só contra o ano anterior
