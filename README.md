@@ -19,6 +19,12 @@
 
 ---
 
+## 🎬 Funcionamento do dashboard
+
+<img src="images/funcionamento.gif" width="100%" alt="Funcionamento do dashboard ANAC" />
+
+---
+
 ## 📌 Visão geral
 
 O **Dashboard ANAC — Transporte Aéreo Brasileiro em Dados** é um relatório interativo em **Power BI** com **8 páginas**, construído sobre os dados estatísticos da **ANAC (Agência Nacional de Aviação Civil)** para o período **2000–2024**. O ano de 2025 é excluído das tendências por truncamento — regra de qualidade explicitada na própria capa e no rodapé das páginas.
