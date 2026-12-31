@@ -21,7 +21,7 @@
 
 ## 🎬 Funcionamento do dashboard
 
-<img src="images/funcionamento.gif" width="100%" alt="Funcionamento do dashboard ANAC" />
+<img src="images/funcionamento-lento.gif" width="100%" alt="Funcionamento do dashboard ANAC" />
 
 ---
 
@@ -192,6 +192,14 @@ As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Ev
 **Objetivo:** cobertura, truncamento e regras de qualidade da série ANAC.
 
 <img src="images/qualidade-dados.png" width="100%" alt="Página Qualidade dos dados do dashboard ANAC" />
+
+---
+
+### Empresas
+
+**Objetivo:** ranking e participação das empresas aéreas.
+
+<img src="images/empresas.png" width="100%" alt="Página Empresas do dashboard ANAC" />
 
 ---
 
