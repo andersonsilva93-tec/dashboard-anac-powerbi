@@ -51,11 +51,97 @@ A leitura é organizada como uma **missão**: cada página responde a uma pergun
 - Acompanhar **passageiros, carga, decolagens e load factor** em série longa (2000–2024)
 - Comparar **empresas, aeroportos e rotas** em páginas dedicadas
 - Explicitar **qualidade dos dados**: cobertura, truncamento de 2025 e fontes
-- Demonstrar em portfólio o ciclo **fonte oficial → modelo → DAX → design → conclusão**
+- Demonstrar em portfólio o ciclo **fonte oficial → modelo → indicadores → design → conclusão**
+
+---
+
+## 📁 Estrutura do repositório
+
+```text
+dashboard-anac-powerbi/
+│
+├── background/      # Referências do layout e da identidade visual
+├── docs/            # Dicionário de dados e de indicadores
+│   ├── dicionario_dados.md
+│   └── dicionario-de-indicadores.md
+├── images/          # Capturas reais das páginas do dashboard
+├── powerbi/         # Referências do relatório e do modelo semântico
+└── README.md        # Apresentação do projeto
+```
+
+> Sem pasta `data/` pública: por governança, bases brutas e o arquivo interno do relatório não são publicados. O dicionário em `docs/` descreve fonte, tabelas e regras sem expor base bruta.
+
+---
+
+## 🎨 Design e prototipação
+
+- 🔵 **Identidade azul aeronáutica** com amarelo de sinalização, herdada do universo ANAC
+- 🧭 **Navegação numerada** (01–08) sempre visível na lateral
+- 🏷️ **Conclusão no título**: cada página declara o achado antes do gráfico
+- 📐 **KPIs com contexto**: valor, variação vs. 2019 e variação anual no mesmo card
+- ⚠️ **Regra de qualidade visível**: “2025 excluído das tendências por truncamento” na capa e nos rodapés
+
+---
+
+## 🏗️ Arquitetura da solução
+
+### 1. Camada de dados — ETL
+
+- **Fonte oficial:** ANAC, dados estatísticos do transporte aéreo **2000–2024**, com referências do setor citadas no relatório (CENIPA, DECEA e INFRAERO)
+- Período analítico **2000–2024**, com 2025 tratado como truncado e fora das tendências
+- Indicadores de **demanda** (passageiros, RPK), **oferta** (ASK, decolagens) e **eficiência** (load factor)
+- Processo de ETL (ferramenta, etapas e transformações), Power Query, SQL e Python: **não documentados** na extração — não afirmados aqui
+
+### 2. Camada analítica — modelagem + DAX
+
+- Modelo semântico com **6 tabelas** e **1 relacionamento muitos-para-um** de `FatoANAC` para a dimensão anual
+- Tabelas evidenciadas: `FatoANAC`, tabela anual/calendário, `Aeroportos`, `Empresas`, `Qualidade` e `Rotas`
+- Comparativos exibidos no relatório: **vs. 2019** (base pré-pandemia), **variação anual** e **índice de recuperação** — fórmulas DAX não exibidas na extração
+
+### 3. Camada visual — dashboard
+
+- Storytelling em formato de **missões**: pergunta → evidência → conclusão
+- Hierarquia clara de KPIs, séries e mapa, com navegação orientada à investigação
+
+---
+
+## 🗂️ Estrutura de dados
+
+| Tabela | Papel evidenciado |
+|---|---|
+| `FatoANAC` | Tabela fato do transporte aéreo |
+| Tabela anual/calendário | Dimensão anual ligada à `FatoANAC` (nome exato não confirmado na extração) |
+| `Aeroportos` | Leitura por aeroportos |
+| `Empresas` | Leitura por empresas aéreas |
+| `Qualidade` | Qualidade dos dados |
+| `Rotas` | Leitura por rotas |
+
+Colunas de cada tabela: **não documentadas** na extração.
+
+---
+
+## ⭐ Modelagem dimensional
+
+Modelo semântico enxuto, com 6 tabelas e 1 relacionamento muitos-para-um de `FatoANAC` para a dimensão anual. As demais tabelas (`Aeroportos`, `Empresas`, `Qualidade`, `Rotas`) sustentam as leituras por tema do relatório; relacionamentos adicionais não foram evidenciados na extração e não são afirmados aqui.
+
+---
+
+## 📐 Métricas criadas (DAX)
+
+Indicadores exibidos no relatório, agrupados por tema. As fórmulas DAX não foram exibidas na extração, por isso não são reproduzidas aqui.
+
+| Categoria | Indicadores exibidos |
+|---|---|
+| Demanda | Passageiros, carga + correio, RPK |
+| Oferta | Decolagens, ASK |
+| Eficiência | Load factor (RPK/ASK) |
+| Comparativos | Variação vs. 2019, variação anual, índice de recuperação (XP) |
 
 ---
 
 ## 🧭 Estrutura do dashboard
+
+As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Evolução e operação, Empresas, Aeroportos e rotas, Qualidade dos dados e Mapa Interativo.
 
 | Página | O que o usuário encontra |
 |---|---|
@@ -68,88 +154,41 @@ A leitura é organizada como uma **missão**: cada página responde a uma pergun
 | ✅ **Qualidade dos dados** | Cobertura, regras e limitações das bases |
 | 🗺️ **Mapa Interativo** | Exploração geográfica da operação |
 
----
-
-## 📸 Páginas em destaque
-
 ### Central de Missões
+
+**Objetivo:** navegar pelas perguntas do relatório a partir de um mapa único.
 
 <img src="images/central-de-missoes.png" width="100%" alt="Central de Missões do dashboard ANAC" />
 
 ### Visão executiva — recuperação quase completa
 
-Passageiros a apenas **0,24% de 2019**, carga **+17,6% acima de 2019** e load factor de **84,0%**: a página resume 2024 e a trajetória 2000–2024 em quatro KPIs e duas séries.
+**Indicadores:** passageiros a apenas **0,24% de 2019**, carga **+17,6% acima de 2019** e load factor de **84,0%**.
+**Objetivo:** resumir 2024 e a trajetória 2000–2024 em quatro KPIs e duas séries.
 
 <img src="images/visao-executiva.png" width="100%" alt="Visão executiva do dashboard ANAC" />
 
 ### Mapa Interativo
 
+**Objetivo:** explorar geograficamente a operação do transporte aéreo.
+
 <img src="images/mapa-interativo.png" width="100%" alt="Mapa interativo do dashboard ANAC" />
-
----
-
-## 🎨 Design
-
-- 🔵 **Identidade azul aeronáutica** com amarelo de sinalização, herdada do universo ANAC
-- 🧭 **Navegação numerada** (01–08) sempre visível na lateral
-- 🏷️ **Conclusão no título**: cada página declara o achado antes do gráfico
-- 📐 **KPIs com contexto**: valor, variação vs. 2019 e variação anual no mesmo card
-- ⚠️ **Regra de qualidade visível**: “2025 excluído das tendências por truncamento” na capa e nos rodapés
-
----
-
-## 🏗️ Arquitetura da solução
-
-### 1. Camada de dados
-
-- **Fonte oficial:** dados estatísticos da ANAC, com referências do setor citadas no relatório (CENIPA, DECEA e INFRAERO)
-- Período analítico **2000–2024**, com 2025 tratado como truncado e fora das tendências
-- Indicadores de **demanda** (passageiros, RPK), **oferta** (ASK, decolagens) e **eficiência** (load factor)
-
-### 2. Camada analítica — modelagem + DAX
-
-- Relatório publicado com **modelo semântico próprio** no Power BI Service
-- Medidas de comparação **vs. 2019** (base pré-pandemia), **variação anual (YoY)** e **índice de recuperação**
-- Séries longas padronizadas para leitura executiva sem distorção de escala
-
-### 3. Camada visual — experiência
-
-- Storytelling em formato de **missões**: pergunta → evidência → conclusão
-- Hierarquia clara de KPIs, séries e mapa, com navegação orientada à investigação
-
----
-
-## 📁 Estrutura deste repositório
-
-```text
-dashboard-anac-powerbi/
-│
-├── images/          # Capturas reais das páginas do dashboard
-├── docs/            # Dicionário de indicadores e notas de metodologia
-├── background/      # Referências do layout e da identidade visual
-├── powerbi/         # Referências do relatório e do modelo semântico
-└── README.md        # Apresentação do projeto
-```
-
-> Por governança, bases brutas e o arquivo interno do relatório não são publicados neste repositório. Aqui fica a **apresentação do projeto**: problema, arquitetura, design, páginas e aprendizados.
 
 ---
 
 ## 🔍 Principais análises possibilitadas
 
-✅ Medir a **recuperação pós-pandemia** contra a base de 2019, não só contra o ano anterior  
-✅ Separar **demanda** (passageiros/carga) de **oferta** (decolagens/ASK) e de **eficiência** (load factor)  
-✅ Ler **25 anos de série** sem perder o choque de 2020 de vista  
-✅ Comparar **empresas, aeroportos e rotas** dentro do mesmo padrão de KPI  
-✅ Auditar **cobertura e truncamento** antes de concluir qualquer tendência  
+✅ Medir a **recuperação pós-pandemia** contra a base de 2019, não só contra o ano anterior
+✅ Separar **demanda** (passageiros/carga) de **oferta** (decolagens/ASK) e de **eficiência** (load factor)
+✅ Ler **25 anos de série** sem perder o choque de 2020 de vista
+✅ Comparar **empresas, aeroportos e rotas** dentro do mesmo padrão de KPI
+✅ Auditar **cobertura e truncamento** antes de concluir qualquer tendência
 
 ---
 
 ## 🛠️ Tecnologias utilizadas
 
 - **Power BI** — relatório, modelo semântico, navegação e publicação
-- **DAX** — medidas de KPI, comparativos vs. 2019, YoY e recuperação
-- **Modelagem analítica** — organização do modelo semântico por tema
+- **Modelagem analítica** — modelo semântico de 6 tabelas com relacionamento fato → dimensão anual
 - **Design de dashboards** — identidade visual, cards de KPI e storytelling
 - **Git e GitHub** — versionamento e apresentação do portfólio
 
@@ -158,7 +197,7 @@ dashboard-anac-powerbi/
 ## 🚀 Roadmap
 
 - [ ] Publicar capturas das páginas de Evolução, Empresas e Aeroportos e rotas
-- [ ] Documentar o dicionário completo de indicadores em `docs/`
+- [ ] Confirmar nome exato da tabela anual/calendário e documentar colunas
 - [ ] Registrar as medidas DAX de referência e suas regras de validação
 - [ ] Atualizar a série quando 2025 fechar sem truncamento
 
@@ -170,6 +209,12 @@ dashboard-anac-powerbi/
 Engenheiro Polímata em transição para Data Science, Inteligência Artificial e Analytics
 
 🔗 [LinkedIn](https://www.linkedin.com/in/anderson-eduardo-da-silva-tec/) · 🐙 [GitHub](https://github.com/andersonsilva93-tec)
+
+---
+
+## 📄 Licença
+
+Projeto de portfólio publicado para apresentação do trabalho do autor. Reprodução do conteúdo apenas com atribuição e sem uso comercial sem autorização.
 
 ---
 
