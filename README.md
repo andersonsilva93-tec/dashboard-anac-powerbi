@@ -213,6 +213,12 @@ As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Ev
 
 ---
 
+## 🔗 Acesso ao Dashboard
+
+➡️ **[Abrir o dashboard publicado no Power BI](https://app.powerbi.com/groups/me/reports/dc5d0f3a-f246-4df3-b480-a250ebc53859)**
+
+---
+
 ## 🧰 Stack
 
 **Stack:** Power BI · DAX · modelagem analítica (FatoANAC) · dados estatísticos ANAC 2000–2024
