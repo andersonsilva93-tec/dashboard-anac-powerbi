@@ -213,6 +213,12 @@ As **8 páginas** do relatório: Capa, Central de Missões, Visão executiva, Ev
 
 ---
 
+## 🧰 Stack
+
+**Stack:** Power BI · DAX · modelagem analítica (FatoANAC) · dados estatísticos ANAC 2000–2024
+
+---
+
 ## 🛠️ Tecnologias utilizadas
 
 - **Power BI** — relatório, modelo semântico, navegação e publicação
